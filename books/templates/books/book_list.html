@@ -1,0 +1,46 @@
+{% extends 'base.html' %} 
+{% block title %}
+Book List
+{% endblock %} 
+{% block content %} 
+<h2>Book List</h2> 
+{% if books %} 
+<table> 
+    <thead> 
+        <tr> 
+            <th>
+                Title
+            </th> 
+            <th>
+                Author
+            </th> 
+            <th>
+                Pages
+            </th> 
+            <th>
+                Actions
+            </th> 
+        </tr> 
+    </thead> 
+    <tbody> 
+        {% for book in books %} 
+        <tr> 
+            <td>
+                <a href="{% url 'book_detail' book.pk %}">
+                    {{ book.title }}</a>
+                </td> 
+            <td>{{ book.author }}</td> 
+            <td>{{ book.pages }}</td> 
+            <td> 
+                <a href="{% url 'book_edit' book.pk %}">Edit</a> 
+                | 
+                <a href="{% url 'book_delete' book.pk %}">Delete</a> 
+            </td> 
+        </tr> 
+        {% endfor %} 
+    </tbody> 
+</table> 
+{% else %} 
+<p>No books are available.</p> 
+{% endif %} 
+{% endblock %}
